@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- /apps: one short link that opens Jacob's App Store developer page IN THE APP STORE APP.
+
+     Why a stub and not a plain apps.apple.com bookmark: iOS only hands an https://apps.apple.com
+     URL to the App Store app when the visitor TAPS a link on another site. A typed URL, a bookmark
+     or a browser favorite opens the web page instead. The itms-apps:// scheme always goes to the
+     App Store app (DuckDuckGo and Safari show an "Open in App Store?" prompt first), so this page
+     hops there on iPhone/iPad, to Google Play on Android, and to the web developer page elsewhere.
+
+     ⛔ No meta refresh on purpose: a no-JS refresh can only target one https URL, which would put
+     iOS on the web page — the exact case this page exists to avoid. The visible buttons below are
+     the no-JS fallback, and a tap on the App Store button opens the app (it is a link on this site).
+
+     noindex, follow + not in sitemap.xml: a redirect, not content (same as contact/ and light/). -->
+<script>
+(function () {
+    var DEV = 'apps.apple.com/us/developer/jacob-heifetz-licht/id1895127194';
+    var ua = navigator.userAgent || '';
+    // iPadOS 13+ sends a desktop Mac UA; a Mac with touch points is an iPad.
+    var ios = /iPhone|iPad|iPod/.test(ua) ||
+        (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var android = /Android/i.test(ua);
+    try {
+        if (ios) {
+            location.replace('itms-apps://' + DEV);
+        } else if (android) {
+            location.replace('https://play.google.com/store/apps/developer?id=Jacob+Heifetz-Licht');
+        } else {
+            location.replace('https://' + DEV);
+        }
+    } catch (e) {}
+})();
+</script>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://jacobhl.com/">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#090f20" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/x-icon" href="/assets/img/favicon.ico">
+<title>Apps by Jacob Heifetz-Licht</title>
+<meta name="description" content="iPhone, iPad, Apple TV and Android apps by Jacob Heifetz-Licht.">
+<meta name="author" content="Jacob Heifetz-Licht">
+<meta property="og:title" content="Apps by Jacob Heifetz-Licht">
+<meta property="og:description" content="iPhone, iPad, Apple TV and Android apps by Jacob Heifetz-Licht.">
+<meta property="og:image" content="https://jacobhl.com/assets/img/og_image_v3.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Jacob Heifetz-Licht, Analytics Manager and app developer">
+<meta property="og:url" content="https://jacobhl.com/apps/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jacob Heifetz-Licht">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Apps by Jacob Heifetz-Licht">
+<meta name="twitter:description" content="iPhone, iPad, Apple TV and Android apps by Jacob Heifetz-Licht.">
+<meta name="twitter:image" content="https://jacobhl.com/assets/img/og_image_v3.png">
+<meta name="twitter:image:alt" content="Jacob Heifetz-Licht, Analytics Manager and app developer">
+<style>
+    :root { --bg: #ffffff; --fg: #0b1220; --muted: #5b6475; --btn: #0b1220; --btn-fg: #ffffff; }
+    @media (prefers-color-scheme: dark) {
+        :root { --bg: #090f20; --fg: #e8ecf5; --muted: #9aa3b5; --btn: #ffffff; --btn-fg: #090f20; }
+    }
+    html, body { margin: 0; background: var(--bg); color: var(--fg); }
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+        justify-content: center; gap: 18px; padding: 24px; box-sizing: border-box; text-align: center;
+    }
+    h1 { font-size: 22px; font-weight: 600; margin: 0; }
+    .store {
+        display: block; width: 100%; max-width: 320px; padding: 16px 20px; border-radius: 14px;
+        background: var(--btn); color: var(--btn-fg); font-size: 18px; font-weight: 600;
+        text-decoration: none; box-sizing: border-box;
+    }
+    .alt { color: var(--muted); font-size: 16px; }
+    .alt a { color: inherit; }
+</style>
+<!-- sentry -->
+<script src="https://js.sentry-cdn.com/ac636d393a29ab42c76e116c2d4d0cad.min.js" crossorigin="anonymous"></script>
+<!-- /sentry -->
+</head>
+<body>
+<h1>Apps by Jacob Heifetz-Licht</h1>
+<a class="store" href="https://apps.apple.com/us/developer/jacob-heifetz-licht/id1895127194" rel="me">Open in App Store</a>
+<p class="alt"><a href="https://play.google.com/store/apps/developer?id=Jacob+Heifetz-Licht" rel="me">Google Play</a> · <a href="/">jacobhl.com</a></p>
+</body>
+</html>
